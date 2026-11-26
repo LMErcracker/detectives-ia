@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <title>Detectives de la IA | Misterios por resolver</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Detectives de la IA, inicio">
+      <span class="brand-mark">⌕</span><span>DETECTIVES <b>IA</b></span>
+    </a>
+    <span class="top-tag">LABORATORIO DE INVESTIGACIÓN</span>
+  </header>
+
+  <main class="shell">
+    <section id="welcome" class="screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">CASOS · EVIDENCIAS · PENSAMIENTO CRÍTICO</p>
+          <h1>Una buena pregunta<br><em>puede resolverlo todo.</em></h1>
+          <p class="lead">Investiga un misterio ficticio con ChatGPT. Analiza las pistas, formula prompts estratégicos y descubre qué ocurrió utilizando la menor cantidad posible.</p>
+          <div class="hero-pills"><span>⌕ Casos aleatorios</span><span>◷ Tiempo limitado</span><span>✦ Puntuación final</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb"></div><div class="magnifier">⌕</div>
+          <div class="file-card file-one"><small>EXPEDIENTE</small><b>ARCHIVO 07</b><span>CLASIFICADO</span></div>
+          <div class="file-card file-two"><small>EVIDENCIA</small><b>REGISTRO 10:17</b><span>EN ANÁLISIS</span></div>
+          <div class="stamp">CASO<br>ABIERTO</div>
+        </div>
+      </div>
+
+      <div class="start-grid">
+        <div class="panel start-panel">
+          <div class="section-kicker">01 / IDENTIFICACIÓN</div>
+          <h2>Prepara tu investigación</h2>
+          <p class="muted">No necesitas crear una cuenta ni proporcionar un correo electrónico.</p>
+          <form id="start-form">
+            <label>Nombre y apellido<input id="student-name" maxlength="70" required placeholder="Ej. Ana Pérez" autocomplete="name"></label>
+            <label>Grupo<select id="student-group" required>
+              <option value="">Selecciona tu grupo</option>
+              <option>7°</option><option>8°</option><option>9°</option>
+              <option>10°</option><option>11°</option><option>12°</option>
+              <option>Otro</option>
+            </select></label>
+            <button class="btn btn-primary full" type="submit">Comenzar investigación <span>→</span></button>
+          </form>
+          <p class="tiny">Al comenzar, se asignará un expediente al azar. Lee las reglas antes de iniciar.</p>
+        </div>
+        <div class="panel rules-panel">
+          <div class="section-kicker">02 / REGLAS DEL JUEGO</div>
+          <h2>Piensa antes de preguntar</h2>
+          <ul class="rules">
+            <li><span>01</span><div><b>Investiga con ChatGPT</b><p>Abre ChatGPT en otra pestaña y utiliza sus respuestas como apoyo, no como verdad absoluta.</p></div></li>
+            <li><span>02</span><div><b>Cuenta cada prompt</b><p>Un prompt es cada mensaje que envías a ChatGPT. Registra el texto de cada uno en el juego.</p></div></li>
+            <li><span>03</span><div><b>Demuestra tu teoría</b><p>Tu conclusión debe coincidir con las evidencias del expediente.</p></div></li>
+            <li><span>04</span><div><b>No compartas respuestas</b><p>La investigación es individual. No consultes a otros participantes.</p></div></li>
+          </ul>
+          <div class="rule-note">⏱ Tiempo sugerido: 15 minutos · Máximo: 5 prompts</div>
+        </div>
+      </div>
+      <div class="privacy-note">Este juego funciona en tu navegador. No solicita cuentas, contraseñas ni correos.</div>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div class="game-head">
+        <div><p class="eyebrow">EXPEDIENTE EN CURSO</p><h1 id="case-title">Caso</h1><p id="case-subtitle" class="muted"></p></div>
+        <div class="stats">
+          <div class="stat"><small>TIEMPO RESTANTE</small><b id="timer">15:00</b></div>
+          <div class="stat"><small>PROMPTS USADOS</small><b><span id="prompt-count">0</span><i>/5</i></b></div>
+        </div>
+      </div>
+      <div class="case-layout">
+        <article class="panel case-panel">
+          <div class="case-label"><span class="red-dot"></span> INFORME INICIAL</div>
+          <p id="case-intro" class="case-intro"></p>
+          <h3>Personas involucradas</h3><div id="suspects" class="suspects"></div>
+          <h3>Registro de evidencias</h3><div id="evidence" class="evidence-list"></div>
+          <div class="mission"><b>🎯 TU MISIÓN</b><p id="mission"></p></div>
+        </article>
+        <aside class="side-column">
+          <div class="panel tools-panel">
+            <div class="section-kicker">HERRAMIENTA EXTERNA</div>
+            <h2>Consulta ChatGPT</h2>
+            <p class="muted">Abre ChatGPT en otra pestaña. Recuerda que cada mensaje enviado cuenta como un prompt.</p>
+            <a class="btn btn-dark full" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT ↗</a>
+            <p class="tiny">Vuelve a esta pestaña para registrar cada prompt que utilices.</p>
+          </div>
+          <div class="panel prompt-panel">
+            <div class="section-kicker">BITÁCORA DE INVESTIGACIÓN</div>
+            <div class="prompt-heading"><h2>Tus prompts</h2><span id="remaining" class="counter">5 disponibles</span></div>
+            <label>Escribe el prompt que enviaste<textarea id="prompt-text" rows="3" placeholder="Copia aquí el mensaje que enviaste a ChatGPT..."></textarea></label>
+            <button id="add-prompt" class="btn btn-outline full" type="button">+ Registrar prompt</button>
+            <ol id="prompt-log" class="prompt-log"><li class="empty-log">Todavía no has registrado prompts.</li></ol>
+          </div>
+        </aside>
+      </div>
+      <div class="submit-panel panel">
+        <div><div class="section-kicker">CIERRE DEL CASO</div><h2>Presenta tu teoría</h2><p class="muted">Selecciona al responsable y explica cómo lo sabes.</p></div>
+        <form id="answer-form" class="answer-form">
+          <label>¿Quién consideras responsable?<select id="answer-suspect" required><option value="">Selecciona una persona</option></select></label>
+          <label>¿Qué ocurrió? Explica tu teoría<textarea id="answer-explanation" rows="3" required minlength="20" placeholder="Explica cómo ocurrió el hecho..."></textarea></label>
+          <label>¿Qué evidencias respaldan tu respuesta?<textarea id="answer-evidence" rows="3" required minlength="15" placeholder="Menciona las pistas concretas del expediente..."></textarea></label>
+          <button class="btn btn-primary" type="submit">Entregar investigación <span>→</span></button>
+        </form>
+      </div>
+      <p class="privacy-note">No recargues ni cierres esta pestaña durante la investigación: el progreso se conserva en este navegador mientras dure la sesión.</p>
+    </section>
+
+    <section id="result" class="screen hidden">
+      <div class="result-hero">
+        <div class="result-icon" id="result-icon">✓</div><p class="eyebrow">INVESTIGACIÓN FINALIZADA</p>
+        <h1 id="result-heading">Caso resuelto</h1><p id="result-message" class="lead"></p>
+        <div class="score-card"><small>PUNTUACIÓN FINAL</small><strong id="score">0</strong><span>/ 100 puntos</span></div>
+      </div>
+      <div class="result-grid">
+        <div class="panel"><div class="section-kicker">TU DESEMPEÑO</div><div id="score-breakdown"></div></div>
+        <div class="panel"><div class="section-kicker">SOLUCIÓN DEL EXPEDIENTE</div><h2 id="solution-title"></h2><p id="solution-text"></p><h3>¿Qué evidencias lo demuestran?</h3><ul id="solution-evidence"></ul></div>
+      </div>
+      <div class="panel next-panel"><h2>Tu comprobante de investigación</h2><p class="muted">Descarga el resultado para entregarlo a tu docente en Microsoft Teams.</p><div class="result-actions"><button id="download-result" class="btn btn-primary">Descargar comprobante ↓</button><button id="play-again" class="btn btn-outline">Volver al inicio</button></div></div>
+    </section>
+
+    <footer><span>DETECTIVES IA · ACTIVIDAD EDUCATIVA</span><span>Los casos y personajes son ficticios.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
